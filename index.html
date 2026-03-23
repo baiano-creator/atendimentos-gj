@@ -1,1 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Rede Mineira Telecom | Internet de Verdade em BH</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Poppins e Open Sans para visual moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0a2540;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .navbar-brand, .btn, .badge {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Paleta de cores personalizada: tons de azul tecnológico + laranja para ação */
+        :root {
+            --primary-dark: #0a2b4e;
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --gray-bg: #f1f5f9;
+            --card-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+        }
+
+        .bg-primary-custom {
+            background: linear-gradient(135deg, #0a2b4e 0%, #1e3a8a 100%);
+        }
+
+        .navbar {
+            background-color: rgba(10, 43, 78, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.5px;
+            color: white !important;
+        }
+
+        .navbar-brand span {
+            color: var(--accent);
+        }
+
+        .nav-link {
+            color: #e2e8f0 !important;
+            font-weight: 500;
+            margin: 0 0.3rem;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent) !important;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #0b2b4b 0%, #0f3b6f 100%);
+            color: white;
+            padding: 5rem 0 4rem 0;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .hero h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            line-height: 1.2;
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 32px;
+            border-radius: 40px;
+            transition: 0.25s;
+            box-shadow: 0 4px 12px rgba(249,115,22,0.3);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            color: white;
+            box-shadow: 0 12px 20px rgba(249,115,22,0.4);
+        }
+
+        .btn-outline-light-custom {
+            border: 2px solid rgba(255,255,255,0.7);
+            border-radius: 40px;
+            padding: 10px 28px;
+            color: white;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-outline-light-custom:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .section-title {
+            font-weight: 700;
+            position: relative;
+            margin-bottom: 2.5rem;
+            color: var(--primary-dark);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: var(--accent);
+            margin-top: 12px;
+            border-radius: 4px;
+        }
+
+        .card-plan {
+            border: none;
+            border-radius: 28px;
+            background: white;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .card-plan:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+        }
+
+        .card-plan .card-header {
+            background: var(--primary-dark);
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 1.4rem;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #5a6874;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-list i {
+            color: var(--accent);
+            font-size: 1.3rem;
+            width: 28px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            transition: 0.2s;
+            border-left: 5px solid var(--accent);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .footer {
+            background-color: #071a2e;
+            color: #cbd5e1;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer h5 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: #1e2f44;
+            border-radius: 50%;
+            margin-right: 12px;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .badge-cnpj {
+            background-color: #f1f5f9;
+            font-size: 0.85rem;
+            padding: 8px 15px;
+            border-radius: 50px;
+            color: #0a2b4e;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero {
+                text-align: center;
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR / MENU -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Rede Mineira<span>Telecom</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#planos">Planos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="#contato" class="btn btn-accent btn-sm px-4 py-2">Assine Já</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO / APRESENTAÇÃO -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge bg-warning text-dark mb-3 py-2 px-3 rounded-pill"><i class="bi bi-lightning-charge-fill"></i> Internet fibra óptica de verdade</span>
+                    <h1 class="display-4 fw-bold mb-3">Conectividade que <span style="color:#f97316;">leva você além</span></h1>
+                    <p class="lead mb-4">Mais de 12 anos levando internet de alta performance para Belo Horizonte e região. Wi-fi estável, suporte ágil e planos sem pegadinhas.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#planos" class="btn btn-accent btn-lg px-5">Ver Planos</a>
+                        <a href="#sobre" class="btn btn-outline-light-custom btn-lg px-4"><i class="bi bi-shield-check"></i> Conheça a Rede Mineira</a>
+                    </div>
+                    <div class="mt-4 d-flex flex-wrap gap-3">
+                        <div><i class="bi bi-check-circle-fill text-warning"></i> <strong>Fibra óptica</strong></div>
+                        <div><i class="bi bi-check-circle-fill text-warning"></i> <strong>100% BH e região metropolitana</strong></div>
+                        <div><i class="bi bi-check-circle-fill text-warning"></i> <strong>Suporte local</strong></div>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <i class="bi bi-wifi" style="font-size: 12rem; opacity: 0.2; color: white; position: absolute; right: 10%;"></i>
+                    <img src="https://placehold.co/500x400/1e3a8a/white?text=Fibra+Rede+Mineira" alt="Internet fibra" class="img-fluid rounded-4 shadow-lg" style="max-width: 100%;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO PLANOS DE INTERNET -->
+    <section id="planos" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill"><i class="bi bi-star-fill"></i> Escolha seu plano</span>
+                <h2 class="section-title text-center" style="margin-top: 1rem;">Planos com a melhor tecnologia</h2>
+                <p class="text-secondary">Sem fidelidade absurda, com instalação gratuita em áreas elegíveis</p>
+            </div>
+            <div class="row g-4">
+                <!-- Plano 300 Mega -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-plan card h-100">
+                        <div class="card-header">PLANO ESSENCIAL</div>
+                        <div class="card-body p-4">
+                            <div class="text-center mb-3">
+                                <span class="price">R$ 89,90 <small>/mês</small></span>
+                                <p class="text-muted">300 Mega · Fibra Full</p>
+                            </div>
+                            <ul class="feature-list">
+                                <li><i class="bi bi-check-lg"></i> 300 Mbps Download / Upload</li>
+                                <li><i class="bi bi-check-lg"></i> Roteador Wi-Fi 6 incluso</li>
+                                <li><i class="bi bi-check-lg"></i> Suporte 24h (whatsapp/chat)</li>
+                                <li><i class="bi bi-check-lg"></i> Instalação gratuita</li>
+                                <li><i class="bi bi-check-lg"></i> Cobertura Jardim Vitória e região</li>
+                            </ul>
+                            <div class="d-grid mt-4">
+                                <a href="#contato" class="btn btn-outline-primary rounded-pill py-2">Quero esse plano</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Plano 500 Mega -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-plan card h-100 border border-warning">
+                        <div class="card-header bg-primary-dark" style="background:#0f2c4e;">PLANO POWER</div>
+                        <div class="card-body p-4">
+                            <div class="text-center mb-3">
+                                <span class="price">R$ 119,90 <small>/mês</small></span>
+                                <p class="text-muted">500 Mega · Ultra Velocidade</p>
+                            </div>
+                            <ul class="feature-list">
+                                <li><i class="bi bi-check-lg"></i> 500 Mbps Download / Upload</li>
+                                <li><i class="bi bi-check-lg"></i> Roteador Wi-Fi 6 Mesh</li>
+                                <li><i class="bi bi-check-lg"></i> Suporte prioritário 24/7</li>
+                                <li><i class="bi bi-check-lg"></i> Instalação + 1 mês de cortesia</li>
+                                <li><i class="bi bi-check-lg"></i> Estabilidade para games e 4K</li>
+                            </ul>
+                            <div class="d-grid mt-4">
+                                <a href="#contato" class="btn btn-accent rounded-pill py-2">Assinar Power</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Plano 1 Giga -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-plan card h-100">
+                        <div class="card-header">PLANO GIGA FIBRA</div>
+                        <div class="card-body p-4">
+                            <div class="text-center mb-3">
+                                <span class="price">R$ 169,90 <small>/mês</small></span>
+                                <p class="text-muted">1 Giga (1000 Mbps)</p>
+                            </div>
+                            <ul class="feature-list">
+                                <li><i class="bi bi-check-lg"></i> 1000 Mbps Simétricos</li>
+                                <li><i class="bi bi-check-lg"></i> Roteador Wi-Fi 6E + Extensor</li>
+                                <li><i class="bi bi-check-lg"></i> Link dedicado para home office</li>
+                                <li><i class="bi bi-check-lg"></i> Suporte técnico em até 2h</li>
+                                <li><i class="bi bi-check-lg"></i> Desconto em pacotes de streaming</li>
+                            </ul>
+                            <div class="d-grid mt-4">
+                                <a href="#contato" class="btn btn-outline-primary rounded-pill py-2">Quero 1 Giga</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMAÇÕES DA EMPRESA + DIFERENCIAIS -->
+    <section id="sobre" class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <span class="badge bg-secondary bg-opacity-10 text-secondary mb-2 px-3 py-2"><i class="bi bi-building"></i> Sólida e regulamentada</span>
+                    <h2 class="fw-bold mb-3">Rede Mineira de Telecomunicações</h2>
+                    <p class="lead">Desde 2012 conectando famílias e empresas com excelência e compromisso regional.</p>
+                    <div class="row mt-4">
+                        <div class="col-sm-6 mb-3">
+                            <div class="info-card">
+                                <i class="bi bi-calendar-check"></i>
+                                <h5>Data de fundação</h5>
+                                <p class="mb-0"><strong>14/06/2012</strong><br>Mais de uma década de experiência</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <div class="info-card">
+                                <i class="bi bi-cnpj"></i>
+                                <h5>CNPJ</h5>
+                                <p class="mb-0">15.708.913/0001-34<br><small class="text-muted">Inscrição Estadual regular</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-card mt-2">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <h5>Matriz - Belo Horizonte / MG</h5>
+                        <p class="mb-0">Rua Soldado Edisson de Paulo, 31 - Jardim Vitória<br>Belo Horizonte - MG, CEP: 31970-600</p>
+                        <hr class="my-3">
+                        <div class="d-flex gap-3 flex-wrap">
+                            <span class="badge-cnpj"><i class="bi bi-check-circle-fill text-success"></i> Situação Cadastral: ATIVA</span>
+                            <span class="badge-cnpj"><i class="bi bi-phone"></i> Atendimento regional</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="info-card text-center">
+                                <i class="bi bi-trophy"></i>
+                                <h5>+12 anos</h5>
+                                <p>Entregando conexão de qualidade com suporte humano</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-card text-center">
+                                <i class="bi bi-people"></i>
+                                <h5>Clientes satisfeitos</h5>
+                                <p>Milhares de residências e empresas em BH</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-card text-center">
+                                <i class="bi bi-speedometer2"></i>
+                                <h5>Fibra até a casa</h5>
+                                <p>Tecnologia FTTH (Fiber to the Home)</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-card text-center">
+                                <i class="bi bi-headset"></i>
+                                <h5>Suporte local</h5>
+                                <p>Equipe técnica própria na Grande BH</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FRASES/ICONES E DIFERENCIAIS COM CARDS -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title text-center">Por que escolher a Rede Mineira?</h2>
+                <p>Navegação sem limites com a transparência que você merece</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-3">
+                        <i class="bi bi-shield-lock-fill" style="font-size: 2.8rem; color: var(--accent);"></i>
+                        <h5 class="mt-3 fw-bold">Segurança e Estabilidade</h5>
+                        <p>Rede protegida e infraestrutura de ponta, sem oscilações.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-3">
+                        <i class="bi bi-chat-dots-fill" style="font-size: 2.8rem; color: var(--accent);"></i>
+                        <h5 class="mt-3 fw-bold">Atendimento Humanizado</h5>
+                        <p>Fale com especialistas locais, sem robôs infinitos.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-3">
+                        <i class="bi bi-cash-stack" style="font-size: 2.8rem; color: var(--accent);"></i>
+                        <h5 class="mt-3 fw-bold">Melhor custo-benefício</h5>
+                        <p>Planos competitivos e sem letras pequenas.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-3">
+                        <i class="bi bi-globe2" style="font-size: 2.8rem; color: var(--accent);"></i>
+                        <h5 class="mt-3 fw-bold">Cobertura regional</h5>
+                        <p>Atuamos em Jardim Vitória e toda zona norte de BH.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÁREA DE CONTATO + MAPA / INFORMAÇÕES COMPLETAS -->
+    <section id="contato" class="py-5 bg-white">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <h2 class="section-title">Fale com a Rede Mineira</h2>
+                    <p class="mb-4">Estamos prontos para atender você. Solicite sua visita técnica ou tire dúvidas sobre planos e disponibilidade.</p>
+                    <div class="mb-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <i class="bi bi-geo-alt-fill fs-3 me-3 text-accent" style="color:var(--accent);"></i>
+                            <div>
+                                <h6 class="fw-bold">Endereço Matriz</h6>
+                                <p class="mb-0">Rua Soldado Edisson de Paulo, 31 - Jardim Vitória<br>Belo Horizonte - MG, CEP 31970-600</p>
+                                <small class="text-muted">Atendimento presencial: segunda a sexta, 9h às 18h</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start mb-3">
+                            <i class="bi bi-telephone-fill fs-3 me-3 text-accent" style="color:var(--accent);"></i>
+                            <div>
+                                <h6 class="fw-bold">Central de Vendas e Suporte</h6>
+                                <p class="mb-0">(31) 3000-0000 | (31) 98888-7777 (WhatsApp)<br>sac@redemineiratelecom.com.br</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-file-text-fill fs-3 me-3 text-accent" style="color:var(--accent);"></i>
+                            <div>
+                                <h6 class="fw-bold">Dados Fiscais</h6>
+                                <p class="mb-0">CNPJ: 15.708.913/0001-34 | Razão Social: Rede Mineira de Telecomunicacoes LTDA<br>Situação Cadastral: ATIVA desde 14/06/2012</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white bg-secondary"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white bg-secondary"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white bg-secondary"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card shadow-sm rounded-4 border-0 p-4">
+                        <h5 class="mb-3 fw-bold"><i class="bi bi-envelope-paper"></i> Solicite uma proposta</h5>
+                        <form action="#" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Nome completo</label>
+                                <input type="text" class="form-control" placeholder="Seu nome" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Telefone / WhatsApp</label>
+                                <input type="tel" class="form-control" placeholder="(31) 9xxxx-xxxx">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Endereço (bairro/rua)</label>
+                                <input type="text" class="form-control" placeholder="Jardim Vitória, Belo Horizonte">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Escolha o plano de interesse</label>
+                                <select class="form-select">
+                                    <option>300 Mega - R$ 89,90</option>
+                                    <option>500 Mega Power - R$ 119,90</option>
+                                    <option>1 Giga Fibra - R$ 169,90</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-accent w-100 py-2">Solicitar contato <i class="bi bi-arrow-right-short"></i></button>
+                            <p class="small text-muted mt-3">*Consultamos disponibilidade na sua região. Prioridade para Jardim Vitória e arredores.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER COMPLETO COM DADOS EXTRAS -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-5">
+                    <h5>Rede Mineira Telecom</h5>
+                    <p>Internet fibra óptica com alta performance e suporte humano. Atuamos em Belo Horizonte e região metropolitana há mais de 12 anos.</p>
+                    <p><i class="bi bi-c-circle"></i> 2025 Rede Mineira de Telecomunicações LTDA - Todos os direitos reservados.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contato Rápido</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-whatsapp"></i> (31) 98888-7777</li>
+                        <li><i class="bi bi-envelope"></i> contato@redemineiratelecom.com.br</li>
+                        <li><i class="bi bi-geo-alt"></i> Rua Soldado Edisson de Paulo, 31 - Jardim Vitória, BH/MG</li>
+                        <li><i class="bi bi-building"></i> CNPJ: 15.708.913/0001-34</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Institucional</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#sobre">Sobre a empresa</a></li>
+                        <li><a href="#planos">Planos e preços</a></li>
+                        <li><a href="#">Política de privacidade</a></li>
+                        <li><a href="#contato">Trabalhe conosco</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3 opacity-25">
+            <div class="text-center small">
+                Situação Cadastral ATIVA | Data Abertura: 14/06/2012 | CEP: 31970-600 | Rede Mineira de Telecomunicacoes LTDA
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
